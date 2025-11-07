@@ -5,11 +5,6 @@ namespace PetCare.Models
 {
     public class FechaFutura : ValidationAttribute
     {
-        public FechaFutura()
-        {
-            ErrorMessage = "La fecha no puede ser futura";
-        }
-
         protected override ValidationResult IsValid(object? value, ValidationContext validationContext)
         {
             if (value is DateTime fecha)
