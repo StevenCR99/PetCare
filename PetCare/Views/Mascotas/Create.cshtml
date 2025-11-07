@@ -1,0 +1,60 @@
+﻿@model PetCare.Models.Mascota
+
+@{
+    ViewData["Title"] = "Registrar Mascota";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NombreMascota" class="form-label"></label>
+        <input asp-for="NombreMascota" class="form-control" />
+        <span asp-validation-for="NombreMascota" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EspecieMascota" class="form-label"></label>
+        <select asp-for="EspecieMascota" class="form-select">
+            <option value="">Seleccione una especie</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Ave</option>
+            <option>Otro</option>
+        </select>
+        <span asp-validation-for="EspecieMascota" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EdadMascota" class="form-label"></label>
+        <input asp-for="EdadMascota" class="form-control" type="number" />
+        <span asp-validation-for="EdadMascota" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NombreDueño" class="form-label"></label>
+        <input asp-for="NombreDueño" class="form-control" />
+        <span asp-validation-for="NombreDueño" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" type="tel" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Ingreso" class="form-label"></label>
+        <input asp-for="Ingreso" class="form-control" type="date" />
+        <span asp-validation-for="Ingreso" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Registrar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

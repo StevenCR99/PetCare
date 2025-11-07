@@ -38,7 +38,7 @@ namespace PetCare.Models
         public string NombreDueño { get; set; } = string.Empty;
 
         [Phone(ErrorMessage = "Formato inválido")]
-        public int Telefono { get; set; }
+        public string Telefono { get; set; }
 
         [DataType(DataType.Date)]
         [FechaFutura(ErrorMessage = "La fecha de ingreso no puede ser futura")]
